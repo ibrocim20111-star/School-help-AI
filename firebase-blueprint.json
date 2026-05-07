@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user basic info and usage limits.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "age": { "type": "number" },
+        "isHuman": { "type": "boolean" },
+        "subscription": { "type": "string", "enum": ["free", "pro"] },
+        "queriesCount": { "type": "number" },
+        "imagesCount": { "type": "number" },
+        "lastResetDate": { "type": "string" },
+        "proUntil": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "age", "isHuman", "subscription", "queriesCount", "imagesCount", "lastResetDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user data."
+    }
+  }
+}

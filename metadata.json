@@ -1,0 +1,6 @@
+{
+  "name": "School Help AI",
+  "description": "An AI-powered tutor that provides simple, step-by-step explanations for school subjects like math, science, history, and English.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

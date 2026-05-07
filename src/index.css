@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+
+  /* Custom scrollbar for dark mode */
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-800 rounded-full hover:bg-neutral-700;
+  }
+
+  /* Markdown body basics */
+  .markdown-body h1 { @apply text-3xl font-bold mb-4 mt-8; }
+  .markdown-body h2 { @apply text-2xl font-bold mb-4 mt-6; }
+  .markdown-body h3 { @apply text-xl font-bold mb-3 mt-4; }
+  .markdown-body p { @apply mb-4 leading-relaxed; }
+  .markdown-body ul { @apply list-disc pl-6 mb-4; }
+  .markdown-body ol { @apply list-decimal pl-6 mb-4; }
+  .markdown-body li { @apply mb-2; }
+  .markdown-body strong { @apply font-semibold text-red-600; }
+  .markdown-body blockquote { @apply border-l-4 border-red-600/50 pl-4 italic my-6 text-neutral-400; }
+  .markdown-body code { @apply bg-neutral-500/20 px-1.5 py-0.5 rounded text-sm font-mono; }
+  .markdown-body pre { @apply bg-neutral-800 p-4 rounded-xl my-4 overflow-x-auto; }
+  .markdown-body pre code { @apply bg-transparent p-0; }
+}
